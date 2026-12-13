@@ -1,0 +1,3 @@
+P4 max reconstruction error 4.440892098500626e-16 max interior residual 2.6645352591003757e-15
+P5 max reconstruction error 8.881784197001252e-16 max interior residual 7.105427357601002e-14
+P7 max reconstruction error 8.881784197001252e-16 max interior residual 8.881784197001252e-14

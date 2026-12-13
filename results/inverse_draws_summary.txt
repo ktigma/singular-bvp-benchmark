@@ -1,0 +1,30 @@
+tirages : 200 (classique, substituts), 20 (PINN) ; durée 350 s
+
+n*=1.5, sigma=0.0001 : écart-type théorique 5.46e-04, médiane théorique 3.68e-04
+  classical_nls        n=200 médiane 3.72e-04  RMS 5.41e-04  min 1.5e-06 max 1.7e-03  temps méd. 2.32e-02 s | moindres carrés, mêmes tirages : médiane 3.72e-04 RMS 5.41e-04 ; médiane du rapport 1.00
+  cheb16_surrogate     n=200 médiane 3.72e-04  RMS 5.41e-04  min 1.5e-06 max 1.7e-03  temps méd. 2.63e-04 s | moindres carrés, mêmes tirages : médiane 3.72e-04 RMS 5.41e-04 ; médiane du rapport 1.00
+  nn_surrogate_seed0   n=200 médiane 3.06e-03  RMS 3.12e-03  min 1.7e-03 max 4.7e-03  temps méd. 5.44e-03 s | moindres carrés, mêmes tirages : médiane 3.72e-04 RMS 5.41e-04 ; médiane du rapport 8.26
+  nn_surrogate_seed1   n=200 médiane 1.66e-02  RMS 1.66e-02  min 1.5e-02 max 1.8e-02  temps méd. 5.22e-03 s | moindres carrés, mêmes tirages : médiane 3.72e-04 RMS 5.41e-04 ; médiane du rapport 43.94
+  nn_surrogate_seed2   n=200 médiane 1.42e-02  RMS 1.42e-02  min 1.3e-02 max 1.6e-02  temps méd. 4.63e-03 s | moindres carrés, mêmes tirages : médiane 3.72e-04 RMS 5.41e-04 ; médiane du rapport 37.47
+  pinn_inverse         n= 20 médiane 7.60e-04  RMS 7.82e-04  min 1.2e-05 max 1.5e-03  temps méd. 2.00e+01 s | moindres carrés, mêmes tirages : médiane 3.38e-04 RMS 5.24e-04 ; médiane du rapport 1.83
+n*=1.5, sigma=0.001 : écart-type théorique 5.46e-03, médiane théorique 3.68e-03
+  classical_nls        n=200 médiane 3.72e-03  RMS 5.41e-03  min 1.5e-05 max 1.7e-02  temps méd. 2.32e-02 s | moindres carrés, mêmes tirages : médiane 3.72e-03 RMS 5.41e-03 ; médiane du rapport 1.00
+  cheb16_surrogate     n=200 médiane 3.72e-03  RMS 5.41e-03  min 1.5e-05 max 1.7e-02  temps méd. 2.64e-04 s | moindres carrés, mêmes tirages : médiane 3.72e-03 RMS 5.41e-03 ; médiane du rapport 1.00
+  nn_surrogate_seed0   n=200 médiane 4.36e-03  RMS 6.60e-03  min 5.6e-05 max 2.0e-02  temps méd. 5.51e-03 s | moindres carrés, mêmes tirages : médiane 3.72e-03 RMS 5.41e-03 ; médiane du rapport 1.52
+  nn_surrogate_seed1   n=200 médiane 1.61e-02  RMS 1.68e-02  min 3.3e-04 max 2.9e-02  temps méd. 5.60e-03 s | moindres carrés, mêmes tirages : médiane 3.72e-03 RMS 5.41e-03 ; médiane du rapport 4.72
+  nn_surrogate_seed2   n=200 médiane 1.36e-02  RMS 1.45e-02  min 2.9e-04 max 2.7e-02  temps méd. 4.67e-03 s | moindres carrés, mêmes tirages : médiane 3.72e-03 RMS 5.41e-03 ; médiane du rapport 3.97
+  pinn_inverse         n= 20 médiane 2.82e-03  RMS 5.09e-03  min 5.4e-04 max 1.2e-02  temps méd. 1.92e+01 s | moindres carrés, mêmes tirages : médiane 3.38e-03 RMS 5.23e-03 ; médiane du rapport 0.99
+n*=3.2, sigma=0.0001 : écart-type théorique 8.69e-04, médiane théorique 5.86e-04
+  classical_nls        n=200 médiane 5.90e-04  RMS 8.60e-04  min 4.2e-07 max 2.6e-03  temps méd. 2.53e-02 s | moindres carrés, mêmes tirages : médiane 5.90e-04 RMS 8.60e-04 ; médiane du rapport 1.00
+  cheb16_surrogate     n=200 médiane 5.90e-04  RMS 8.60e-04  min 4.7e-07 max 2.6e-03  temps méd. 2.71e-04 s | moindres carrés, mêmes tirages : médiane 5.90e-04 RMS 8.60e-04 ; médiane du rapport 1.00
+  nn_surrogate_seed0   n=200 médiane 4.57e-03  RMS 4.65e-03  min 2.0e-03 max 6.8e-03  temps méd. 5.65e-03 s | moindres carrés, mêmes tirages : médiane 5.90e-04 RMS 8.60e-04 ; médiane du rapport 7.79
+  nn_surrogate_seed1   n=200 médiane 2.08e-02  RMS 2.08e-02  min 1.9e-02 max 2.3e-02  temps méd. 5.44e-03 s | moindres carrés, mêmes tirages : médiane 5.90e-04 RMS 8.60e-04 ; médiane du rapport 35.06
+  nn_surrogate_seed2   n=200 médiane 1.20e-02  RMS 1.21e-02  min 9.9e-03 max 1.5e-02  temps méd. 4.67e-03 s | moindres carrés, mêmes tirages : médiane 5.90e-04 RMS 8.60e-04 ; médiane du rapport 20.13
+  pinn_inverse         n= 20 médiane 1.10e-03  RMS 2.33e-03  min 1.4e-04 max 7.8e-03  temps méd. 2.00e+01 s | moindres carrés, mêmes tirages : médiane 5.84e-04 RMS 8.53e-04 ; médiane du rapport 2.73
+n*=3.2, sigma=0.001 : écart-type théorique 8.69e-03, médiane théorique 5.86e-03
+  classical_nls        n=200 médiane 5.90e-03  RMS 8.60e-03  min 4.6e-06 max 2.7e-02  temps méd. 2.55e-02 s | moindres carrés, mêmes tirages : médiane 5.90e-03 RMS 8.60e-03 ; médiane du rapport 1.00
+  cheb16_surrogate     n=200 médiane 5.90e-03  RMS 8.60e-03  min 4.5e-06 max 2.7e-02  temps méd. 2.75e-04 s | moindres carrés, mêmes tirages : médiane 5.90e-03 RMS 8.60e-03 ; médiane du rapport 1.00
+  nn_surrogate_seed0   n=200 médiane 5.72e-03  RMS 9.26e-03  min 8.0e-05 max 2.5e-02  temps méd. 5.72e-03 s | moindres carrés, mêmes tirages : médiane 5.90e-03 RMS 8.60e-03 ; médiane du rapport 1.41
+  nn_surrogate_seed1   n=200 médiane 2.19e-02  RMS 2.34e-02  min 5.6e-04 max 4.7e-02  temps méd. 5.38e-03 s | moindres carrés, mêmes tirages : médiane 5.90e-03 RMS 8.60e-03 ; médiane du rapport 4.08
+  nn_surrogate_seed2   n=200 médiane 1.32e-02  RMS 1.55e-02  min 3.2e-04 max 3.8e-02  temps méd. 4.53e-03 s | moindres carrés, mêmes tirages : médiane 5.90e-03 RMS 8.60e-03 ; médiane du rapport 2.62
+  pinn_inverse         n= 20 médiane 6.27e-03  RMS 9.50e-03  min 2.4e-04 max 2.1e-02  temps méd. 1.91e+01 s | moindres carrés, mêmes tirages : médiane 5.84e-03 RMS 8.52e-03 ; médiane du rapport 1.03

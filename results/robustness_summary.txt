@@ -1,0 +1,32 @@
+P4 mlp best plain / worst Frobenius 458.82423055746966 median ratio 797.5789313720595
+P4 kan best plain / worst Frobenius 596.2088644387321 median ratio 755.9625442551585
+P4 fkan best plain / worst Frobenius 54.015381250937196 median ratio 122.32251140852803
+P4 rkan best plain / worst Frobenius 358.3850304432645 median ratio 924.704237781762
+P5 mlp best plain / worst Frobenius 141.98304113380618 median ratio 394.7445447495839
+P5 kan best plain / worst Frobenius 253.24414426839726 median ratio 346.8734970781138
+P5 fkan best plain / worst Frobenius 1255.1776037993661 median ratio 2522.9510074615496
+P5 rkan best plain / worst Frobenius 210.29570014304375 median ratio 779.4009953211538
+P7 mlp best plain / worst Frobenius 286.6554434566289 median ratio 825.2456993690047
+P7 kan best plain / worst Frobenius 226.9152001050494 median ratio 421.67556979510937
+P7 fkan best plain / worst Frobenius 325.7337188967651 median ratio 544.4428448786804
+P7 rkan best plain / worst Frobenius 58.85582997041234 median ratio 597.5320288421424
+Exact matches on original grid: 60 / 60
+Largest relative discrepancy: 0.0
+P4 max dense / original (1.0013574915256591, ('P4', 'mlp', 4))
+P5 max dense / original (1.001726451405584, ('P5', 'rkan', 3))
+P7 max dense / original (1.0057784282596671, ('P7', 'rkan', 4))
+plain P4 ('mlp', 1.2284965327907942) omissions: 1.203096195650394 1.3528761121165729 MLP wins: 5
+plain P5 ('mlp', 2.0402907175176233) omissions: 1.9068340472153134 2.0064309995205063 MLP wins: 4
+plain P7 ('rkan', 1.6568773808610175) omissions: 1.4773479992805325 1.687075415753942 MLP wins: 0
+frob P4 ('mlp', 8.010160521845295) omissions: 7.2669257477367175 12.906484991566535 MLP wins: 2
+frob P5 ('fkan', 3.9009711082951664) omissions: 2.547576905845534 4.472401661836243 MLP wins: 0
+frob P7 ('mlp', 1.9288435578153258) omissions: 2.0686791777889226 3.2101236783878204 MLP wins: 4
+single P4 ('mlp', 132.89749728835895) omissions: 86.04116700216306 152.5829782604422 MLP wins: 5
+single P5 ('mlp', 264.1905879012525) omissions: 65.8515843986836 345.6830769647308 MLP wins: 5
+single P7 ('mlp', 740.7658571789821) omissions: 711.901111009597 815.6188945420599 MLP wins: 5
+rerun P4 ('mlp', 132.89749728835895) omissions: 86.04116700216306 152.5829782604422 MLP wins: 5
+rerun P5 ('mlp', 264.1905879012525) omissions: 65.8515843986836 345.6830769647308 MLP wins: 5
+rerun P7 ('mlp', 740.7658571789821) omissions: 711.901111009597 815.6188945420599 MLP wins: 5
+dense P4 ('mlp', 132.7988444620645) omissions: 85.95028770925816 152.46236406300915 MLP wins: 5
+dense P5 ('mlp', 264.10075624987365) omissions: 65.81563052953908 345.89778927528596 MLP wins: 5
+dense P7 ('mlp', 738.8272214931576) omissions: 709.593567145661 813.0476665873917 MLP wins: 5

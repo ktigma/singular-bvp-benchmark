@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-19 06:36",
+  "platform": "macOS-26.7.1-arm64-arm-64bit",
+  "cpu": "Apple M4 Pro",
+  "python": "3.12.7",
+  "workers": 6,
+  "threads_per_worker": 2,
+  "seeds": {
+    "std": 5,
+    "tuned": 3,
+    "le": 3,
+    "param": 3
+  },
+  "torch": "2.11.0",
+  "numpy": "2.2.1",
+  "scipy": "1.15.2",
+  "total_minutes": 127.8
+}
