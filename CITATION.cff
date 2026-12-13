@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite this software release."
+title: "Neural and singularity-aware classical solvers for singular boundary value problems with fractional Frobenius exponents: code and data"
+type: software
+version: 1.0.0
+license: [MIT, CC-BY-4.0, BSD-3-Clause]
+authors:
+  - family-names: Tigma
+    given-names: Khalid
+    affiliation: "Higher Institute of Maritime Studies, Casablanca, Morocco"
+  - family-names: Tazdayte
+    given-names: Abderrahim
+    affiliation: "Faculté des sciences, Université Moulay Ismaïl, Meknès, Morocco"
+  - family-names: Chqondi
+    given-names: Mourad
+    affiliation: "Faculté des sciences, Université Sidi Mohamed Ben Abdellah, Fès, Morocco"
+  - family-names: Allouche
+    given-names: Hassane
+    affiliation: "Faculté des sciences, Université Moulay Ismaïl, Meknès, Morocco"

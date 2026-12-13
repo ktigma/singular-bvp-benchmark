@@ -1,0 +1,5 @@
+# Versions used for the results of the paper (Python 3.12.7, macOS 26.7.1, Apple M4 Pro, CPU only)
+numpy==2.2.1
+scipy==1.15.2
+torch==2.11.0
+matplotlib==3.10.1
