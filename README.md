@@ -4,7 +4,7 @@
 
 Khalid Tigma, Abderrahim Tazdayte, Mourad Chqondi and Hassane Allouche
 
-Release 1.0.0 contains the experiments for the 24-page manuscript. The benchmark compares a multilayer perceptron, Chebyshev KAN, fractional Jacobi KAN, rational KAN and Chebyshev collocation on seven problems. It also covers the first zero of the Lane–Emden function and estimation of the polytropic index.
+Release 1.1.0 includes the collocation-grid experiments in Section 5.4. The benchmark compares a multilayer perceptron, Chebyshev KAN, fractional Jacobi KAN, rational KAN and Chebyshev collocation on seven problems. It also covers the first zero of the Lane–Emden function and estimation of the polytropic index.
 
 ## Recreate all tables and figures
 
@@ -27,7 +27,7 @@ The LaTeX files contain table rows for insertion in the paper, whose headers, la
 | Table 1 | tab_problems | test_problems.csv |
 | Table 2 | tab_errors | all_results.csv |
 | Table 3 | tab_capacity | all_results.csv, free_trial.csv, revision.csv |
-| Table 4 | tab_single | all_results.csv, single_output.csv |
+| Table 4 | tab_single | all_results.csv, single_output.csv, grid.csv |
 | Table 5 | tab_ansatz | all_results.csv |
 | Table 6 | tab_budget | all_results.csv |
 | Table 7 | tab_leroots | all_results.csv |
@@ -57,6 +57,8 @@ python code/run_free_trial.py results_rerun
 python code/run_revision.py results_rerun
 python code/run_inverse_draws.py results_rerun
 python code/run_single_output.py results_rerun
+python code/run_grid.py results_rerun
+python code/grid_summary.py results_rerun > results_rerun/grid_summary.txt
 python code/check_trial_identity.py > results_rerun/trial_identity.txt
 python code/check_single_dense.py results_rerun
 python code/check_robustness.py results_rerun --dense > results_rerun/robustness_summary.txt
@@ -68,7 +70,33 @@ The retained observations come from the original campaign. Measurements outside 
 
 For Table 7, the neural root search looks for sign changes on the grid from half the reference zero to the training endpoint. The medians exclude runs without a detected change. Missing error values for such runs are intentional.
 
-## Additional checks for the 24-page version
+### Wall-clock times on the reference machine
+
+These timings refer to the original experiments on the Apple M4 Pro. The neural runs shared the CPU across six processes with two threads each. The classical solvers were timed separately on an otherwise idle machine.
+
+| Experiment | Minutes |
+|---|---:|
+| Main campaign | 128 |
+| Free trial function | 16 |
+| Single output, 60 fits with points uniform in x | 12.3 |
+| Refined evaluation grid for those 60 fits | 12.2 |
+| Additional grid and residual-weight comparisons, 300 fits | 101 |
+| Noise draws for the inverse problem | 6 |
+| Remaining tests | 26 |
+
+The 101 minutes cover the 300 new fits. The 60 control repeats also stored in grid.csv are outside that timing. Figures 4 and 6 and Table 5 use neural runs with collocation points uniform in x from the main campaign. Table 4 also includes the runs on the transformed grid.
+
+## Collocation grids and residual weights (Section 5.4)
+
+Each of the six configurations in `results/grid.csv` covers P4, P5 and P7, four architectures and seeds 0–4. There are 300 new fits and 60 control fits. The controls repeat the single-output fits on the original grid and record the final loss. The main table uses the original x-grid measurements and the unweighted s-grid experiments. Weighted comparisons are reported separately in the text.
+
+* `trial` is plain (6), frob (9) or sinput (11). `grid` sets the 256 training points to x = L i/256 or x = L (i/256)^d for i = 1, …, 256.
+* `measure` specifies the variable for averaging the squared residual. Equal grid and measure labels give equal weights. For (11) the two cross-checks use weights proportional to s^(d−1) on the s grid and s^(1−d) on the x grid, normalised to mean one.
+* `err_max` is the maximum absolute error sampled on 2,001 equally spaced x points. `err_max_dense` and `x_max` give the maximum and its location on the refined evaluation grid described below. `loss` is the final mean squared residual with the indicated weighting. `ndof` counts trainable parameters and `time_s` records training time in seconds.
+
+Run `python code/grid_summary.py results` to check the paired comparisons, medians, sensitivity to omitting one seed and dense-grid diagnostics without retraining. The archived summary uses the original CSV row order. Running `run_grid.py` on an existing output folder resumes incomplete runs. Use an empty folder for a fresh campaign.
+
+## Additional checks
 
 To inspect the archived results without training, copy the three inputs all_results.csv,
 single_output.csv and single_dense.csv from results into a fresh folder and run
