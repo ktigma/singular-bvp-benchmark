@@ -2,9 +2,10 @@
 
 Usage: python3 code/results_tables.py <results_dir> tables
 Outputs: tab_errors.tex, tab_ansatz.tex, tab_budget.tex, tab_leroots.tex (tabular bodies only),
-tab_single.tex from <results_dir>/single_output.csv (Table 4),
+tab_single.tex from single_output.csv, all_results.csv and grid.csv (Table 4),
 and, on standard output, the other numbers quoted in the text of Section 5.
 """
+import csv
 import os
 import sys
 
@@ -176,21 +177,31 @@ def free_trial(resdir, d):
 
 
 def tab_single(resdir, d):
-    """Table 4 of the short version: three representations on P4, P5, P7 (single_output.csv)."""
+    """Table 4: three trial functions, collocation points uniform in x or in s, on P4, P5, P7
+    (all_results.csv, single_output.csv, grid.csv)."""
     so = load(f"{resdir}/single_output.csv")
+    with open(f"{resdir}/grid.csv") as fh:
+        g = list(csv.DictReader(fh))
+
+    def on_s(s, trial, a):
+        v = [float(r["err_max"]) for r in g if (r["problem"], r["trial"], r["grid"], r["measure"], r["method"])
+             == (s, trial, "s", "s", a)]
+        assert len(v) == 5
+        return med(np.array(v))
     lines = []
     for p, s in PNAMES.items():
         if s not in ("P4", "P5", "P7"):
             continue
-        rows = (("plain~\\eqref{eq:trial-dir}", sel(d, block="nn", problem=p, variant="naive")),
-                ("Frobenius~\\eqref{eq:ansatz}", sel(d, block="nn", problem=p, variant="frob")),
-                ("single output in $s$~\\eqref{eq:trial-s}", sel(so, problem=p)))
-        for i, (lab, r) in enumerate(rows):
-            m = [med(r[r["method"] == a]["err_max"]) for a in ARCHS]
-            ratio = max(m) / min(m)
-            formatted = f"{ratio:.2f}" if ratio < 10 else f"{ratio:.0f}"
-            lines.append(" & ".join([s if i == 0 else "", lab] + [sci(v) for v in m]
-                                    + [formatted]) + r" \\")
+        rows = (("plain~\\eqref{eq:trial-dir}", "plain", sel(d, block="nn", problem=p, variant="naive")),
+                ("Frobenius~\\eqref{eq:ansatz}", "frob", sel(d, block="nn", problem=p, variant="frob")),
+                ("single output~\\eqref{eq:trial-s}", "sinput", sel(so, problem=p)))
+        for i, (lab, tr, r) in enumerate(rows):
+            for pts, m in (("x", [med(r[r["method"] == a]["err_max"]) for a in ARCHS]),
+                           ("s", [on_s(s, tr, a) for a in ARCHS])):
+                ratio = max(m) / min(m)
+                formatted = f"{ratio:.2f}" if ratio < 10 else f"{ratio:.0f}"
+                lines.append(" & ".join([s if i == 0 and pts == "x" else "", lab if pts == "x" else "", f"${pts}$"]
+                                        + [sci(v) for v in m] + [formatted]) + r" \\")
         if s != "P7":
             lines.append(r"\addlinespace")
     return "\n".join(lines)

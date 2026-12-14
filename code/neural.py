@@ -181,21 +181,30 @@ def trial(prob, net, x, sqrt_input=False, frob=False, free=False):
 
 
 def solve(prob, arch="mlp", seed=0, n_col=256, adam_steps=4000, lbfgs_iters=2000, sqrt_input=False,
-          frob=False, cosine=False, free=False):
+          frob=False, cosine=False, free=False,
+          grid="x", measure=None):
     torch.manual_seed(seed)
     np.random.seed(seed)
     multi = frob and prob["bc"][0] == "bvp_dirichlet" and prob["sqrt_type"]
     net = make_net(arch, prob.get("frac_d", 2) if multi else 1)
     nparam = sum(p.numel() for p in net.parameters())
     L = prob["L"]
-    x = torch.linspace(0, L, n_col + 1)[1:].reshape(-1, 1).requires_grad_(True)
+    # grid: points uniform in x, or uniform in s = (x/L)^(1/d); measure: the loss approximates the mean of the
+    # squared residual over x or over s (default: the variable in which the points are uniform, i.e. no weights)
+    d = prob.get("frac_d", 2)
+    t = torch.linspace(0, 1, n_col + 1)[1:].reshape(-1, 1)
+    x = (L * t ** d if grid == "s" else torch.linspace(0, L, n_col + 1)[1:].reshape(-1, 1)).requires_grad_(True)
+    weight = None
+    if measure is not None and measure != grid:
+        weight = t ** (d - 1) if measure == "x" else t ** (1 / d - 1)      # dx/ds on the s grid, ds/dx on the x grid
+        weight = weight / weight.mean()
 
     def loss_fn():
         y = trial(prob, net, x, sqrt_input, frob, free)
         yp = torch.autograd.grad(y.sum(), x, create_graph=True)[0]
         ypp = torch.autograd.grad(yp.sum(), x, create_graph=True)[0]
         r = prob["res"](x, y, yp, ypp)
-        return (r ** 2).mean()
+        return (r ** 2).mean() if weight is None else (weight * r ** 2).mean()
 
     t0 = time.time()
     opt = torch.optim.Adam(net.parameters(), lr=1e-3)
