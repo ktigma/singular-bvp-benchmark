@@ -1,0 +1,30 @@
+repetition of single_output.csv: 60 runs, largest relative difference 0.0
+P7, single output, points uniform in x, final loss: {'rkan': '2.1e-08-2.3e-06', 'fkan': '6.9e-08-1.4e-07', 'kan': '4.6e-08-1.2e-06', 'mlp': '1.2e-08-5.0e-07'}
+dense grid, largest increase: {('plain', 's', 's'): '8.54 %', ('frob', 's', 's'): '0.92 %', ('sinput', 's', 's'): '0.15 %', ('sinput', 's', 'x'): '63.63 %', ('sinput', 'x', 's'): '17.00 %', ('sinput', 'x', 'x'): '0.58 %'}
+plain  grid x measure x P4  mlp 2.722e-02 kan 3.280e-02 fkan 3.344e-02 rkan 3.270e-02 | max/min 1.23 (leave-one-out 1.20-1.35) first mlp {'mlp': 5} | gain 1 1 1 1, better 0/20 | runs 1.90e-02-4.86e-02
+plain  grid x measure x P5  mlp 1.818e-02 kan 1.990e-02 fkan 3.710e-02 rkan 1.910e-02 | max/min 2.04 (leave-one-out 1.91-2.01) first mlp {'rkan': 1, 'mlp': 4} | gain 1 1 1 1, better 0/20 | runs 1.49e-02-3.94e-02
+plain  grid x measure x P7  mlp 8.888e-02 kan 8.664e-02 fkan 1.131e-01 rkan 6.826e-02 | max/min 1.66 (leave-one-out 1.48-1.69) first rkan {'rkan': 5} | gain 1 1 1 1, better 0/20 | runs 6.29e-02-1.26e-01
+plain  grid s measure s P4  mlp 2.367e-01 kan 2.368e-01 fkan 5.841e-03 rkan 2.368e-01 | max/min 40.54 (leave-one-out 35.39-45.93) first fkan {'fkan': 5} | gain 0.115 0.139 5.73 0.138, better 5/20 | runs 4.00e-03-2.37e-01
+plain  grid s measure s P5  mlp 1.048e-01 kan 1.052e-01 fkan 3.083e-03 rkan 1.052e-01 | max/min 34.13 (leave-one-out 28.04-41.41) first fkan {'fkan': 5} | gain 0.173 0.189 12 0.182, better 5/20 | runs 1.89e-03-1.05e-01
+plain  grid s measure s P7  mlp 2.914e-01 kan 2.916e-01 fkan 2.914e-01 rkan 2.917e-01 | max/min 1.00 (leave-one-out 1.00-1.00) first fkan {'fkan': 5} | gain 0.305 0.297 0.388 0.234, better 0/20 | runs 2.91e-01-2.92e-01
+frob   grid x measure x P4  mlp 3.413e-05 kan 4.338e-05 fkan 2.734e-04 rkan 3.536e-05 | max/min 8.01 (leave-one-out 7.27-12.91) first mlp {'mlp': 2, 'rkan': 3} | gain 1 1 1 1, better 0/20 | runs 8.25e-06-3.51e-04
+frob   grid x measure x P5  mlp 4.607e-05 kan 5.737e-05 fkan 1.471e-05 rkan 2.451e-05 | max/min 3.90 (leave-one-out 2.55-4.47) first fkan {'fkan': 5} | gain 1 1 1 1, better 0/20 | runs 1.94e-06-1.05e-04
+frob   grid x measure x P7  mlp 1.077e-04 kan 2.055e-04 fkan 2.077e-04 rkan 1.142e-04 | max/min 1.93 (leave-one-out 2.07-3.21) first mlp {'mlp': 4, 'rkan': 1} | gain 1 1 1 1, better 0/20 | runs 2.54e-05-1.07e-03
+frob   grid s measure s P4  mlp 6.254e-06 kan 1.254e-06 fkan 1.640e-06 rkan 1.280e-06 | max/min 4.99 (leave-one-out 3.96-11.13) first kan {'rkan': 2, 'kan': 2, 'fkan': 1} | gain 5.46 34.6 167 27.6, better 20/20 | runs 4.56e-07-2.38e-05
+frob   grid s measure s P5  mlp 4.752e-06 kan 2.768e-06 fkan 8.598e-07 rkan 2.324e-06 | max/min 5.53 (leave-one-out 3.67-8.47) first fkan {'fkan': 5} | gain 9.69 20.7 17.1 10.5, better 20/20 | runs 4.98e-07-1.04e-05
+frob   grid s measure s P7  mlp 6.698e-06 kan 1.164e-06 fkan 1.209e-06 rkan 2.693e-06 | max/min 5.76 (leave-one-out 4.75-6.35) first kan {'fkan': 3, 'kan': 2} | gain 16.1 177 172 42.4, better 20/20 | runs 3.06e-07-7.40e-06
+sinput grid x measure x P4  mlp 1.749e-05 kan 1.323e-04 fkan 2.324e-03 rkan 9.737e-05 | max/min 132.90 (leave-one-out 86.04-152.58) first mlp {'mlp': 5} | gain 1 1 1 1, better 0/20 | runs 7.78e-06-2.51e-03
+sinput grid x measure x P5  mlp 4.342e-06 kan 1.147e-03 fkan 6.482e-04 rkan 7.229e-05 | max/min 264.19 (leave-one-out 65.85-345.68) first mlp {'mlp': 5} | gain 1 1 1 1, better 0/20 | runs 1.79e-06-1.67e-03
+sinput grid x measure x P7  mlp 3.047e-04 kan 2.257e-01 fkan 1.627e-01 rkan 2.111e-02 | max/min 740.77 (leave-one-out 711.90-815.62) first mlp {'mlp': 5} | gain 1 1 1 1, better 0/20 | runs 2.26e-04-3.82e-01
+sinput grid x measure s P4  mlp 1.198e-05 kan 1.154e-04 fkan 2.644e-03 rkan 9.833e-05 | max/min 220.81 (leave-one-out 160.98-249.74) first mlp {'mlp': 5} | gain 1.46 1.15 0.879 0.99, better 11/20 | runs 7.57e-06-3.42e-03
+sinput grid x measure s P5  mlp 3.668e-06 kan 3.557e-04 fkan 1.331e-03 rkan 7.842e-05 | max/min 362.96 (leave-one-out 287.17-481.69) first mlp {'mlp': 5} | gain 1.18 3.22 0.487 0.922, better 11/20 | runs 2.61e-06-2.99e-03
+sinput grid x measure s P7  mlp 2.080e-04 kan 3.374e-02 fkan 3.887e-02 rkan 2.836e-02 | max/min 186.89 (leave-one-out 148.47-360.17) first mlp {'mlp': 5} | gain 1.46 6.69 4.19 0.744, better 15/20 | runs 4.06e-06-2.00e-01
+sinput grid s measure x P4  mlp 7.074e-07 kan 9.655e-07 fkan 2.407e-06 rkan 1.538e-06 | max/min 3.40 (leave-one-out 2.55-3.55) first mlp {'mlp': 5} | gain 24.7 137 965 63.3, better 20/20 | runs 3.17e-07-5.35e-06
+sinput grid s measure x P5  mlp 2.065e-06 kan 1.617e-06 fkan 2.197e-06 rkan 2.163e-06 | max/min 1.36 (leave-one-out 1.39-1.71) first kan {'kan': 5} | gain 2.1 709 295 33.4, better 19/20 | runs 5.36e-07-1.44e-05
+sinput grid s measure x P7  mlp 4.929e-06 kan 8.828e-07 fkan 1.266e-06 rkan 1.210e-06 | max/min 5.58 (leave-one-out 4.15-6.06) first kan {'kan': 5} | gain 61.8 2.56e+05 1.29e+05 1.74e+04, better 20/20 | runs 4.10e-07-6.05e-06
+sinput grid s measure s P4  mlp 6.338e-07 kan 6.258e-07 fkan 8.650e-07 rkan 7.411e-07 | max/min 1.38 (leave-one-out 1.50-1.85) first kan {'kan': 4, 'rkan': 1} | gain 27.6 211 2.69e+03 131, better 20/20 | runs 2.13e-07-2.60e-06
+sinput grid s measure s P5  mlp 3.694e-06 kan 4.351e-07 fkan 9.333e-07 rkan 8.672e-07 | max/min 8.49 (leave-one-out 6.31-11.59) first kan {'kan': 5} | gain 1.18 2.64e+03 695 83.4, better 19/20 | runs 2.56e-07-7.62e-06
+sinput grid s measure s P7  mlp 4.292e-06 kan 1.076e-06 fkan 3.934e-06 rkan 4.189e-06 | max/min 3.99 (leave-one-out 4.20-8.69) first kan {'kan': 5} | gain 71 2.1e+05 4.14e+04 5.04e+03, better 20/20 | runs 9.27e-07-1.50e-05
+frob best network median / Chebyshev in t: {'P4': '5.04e+07', 'P5': '3.87e+07', 'P7': '9.53e+07'}
+sinput best network median / Chebyshev in t: {'P4': '2.52e+07', 'P5': '1.96e+07', 'P7': '8.81e+07'}
+smallest plain (x grid) / largest Frobenius (s grid), same pair: 1040
